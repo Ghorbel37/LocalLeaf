@@ -188,7 +188,7 @@
 
 }
 
-\renewcommand{\chaptermark}[1]{\markboth{\MakeUppercase{#1}}{}}
+\renewcommand{\chaptermark}[1]{\markboth{\MakeUppercase{\chaptername\ \thechapter. #1}}{}}
 
 %%%%%%%%%%%% My style end :p%%%%%%%%%%%%
 
