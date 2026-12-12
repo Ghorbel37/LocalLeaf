@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="#quick-start"><img src="https://img.shields.io/badge/Quick_start-one_command-2ea44f?style=for-the-badge" alt="Quick start: one command"></a>
-  <a href="#three-flavors"><img src="https://img.shields.io/badge/Templates-0969da?style=for-the-badge" alt="Templates"></a>
+  <a href="#four-flavors"><img src="https://img.shields.io/badge/Templates-0969da?style=for-the-badge" alt="Templates"></a>
 </p>
 
 ## Quick start
@@ -32,7 +32,7 @@ curl -fsSL https://raw.githubusercontent.com/Ghorbel37/LocalLeaf/example/setup.s
 
 ### Then
 
-1. **Type your report's name** and **pick a template**: empty, full example or ENIS.
+1. **Type your report's name** and **pick a template**: empty, full example, ENIS or ENET'Com.
 2. **Say yes to what is missing.** The script checks the TeX distribution, Perl and the [LaTeX Workshop](https://marketplace.visualstudio.com/items?itemName=James-Yu.latex-workshop) extension, and asks before installing anything. On Windows it can install [VS Code](https://code.visualstudio.com/download) too. On Linux, install VS Code first.
 3. **Write.** VS Code opens your new project: open the main `.tex` file and press **Ctrl+Alt+B**. From then on, the PDF rebuilds on every save.
 
@@ -61,21 +61,23 @@ curl -fsSL https://raw.githubusercontent.com/Ghorbel37/LocalLeaf/example/setup.s
 | `-Init [NAME]` | `--init [NAME]` | Create a project in the folder `NAME` and open it in VS Code. Without `NAME`, the script asks for it |
 | `-Example` | `--example` | With init, start from the example report instead of the empty one |
 | `-Enis` | `--enis` | With init, start from the ENIS graduation report template |
+| `-Enetcom` | `--enetcom` | With init, start from the ENET'Com graduation report template |
 | `-CheckOnly` | `--check` | Only report what is installed, change nothing |
 | `-Yes` | `--yes` | Install everything missing without asking |
 | `-Test` | `--test` | Build `main.tex` at the end to prove everything works |
 
 Leave out the init option to only install the tools. The Windows script installs with [winget](https://learn.microsoft.com/windows/package-manager/winget/), which ships with Windows 10 and 11, and tells MiKTeX to download missing LaTeX packages automatically. The Linux script works with apt (Debian, Ubuntu, Mint), dnf (Fedora) and pacman (Arch, Manjaro), and uses `sudo` for the packages.
 
-## Three flavors
+## Four flavors
 
 | Branch | What's inside | Pick it if |
 |---|---|---|
 | [`main`](../../tree/main) | The VS Code config, a `.gitignore` and the report structure **with empty chapters**. | You want a clean start (this is what **Use this template** gives you) |
 | [`example`](../../tree/example) | A **full example report** (about 20 pages): images, subfigures, TikZ diagrams and charts, merged, colored and multi-page tables, highlighted code (`minted`), equations and theorems, citations, acronyms, footnotes and colored boxes. Also holds the setup scripts | You want to see what it can do, or keep the examples at hand while writing |
 | [`enis`](../../tree/enis) | The ENIS (National Engineering School of Sfax) graduation report template by [Jacem Chaieb](https://github.com/kidager/enis-report-latex), with the LocalLeaf setup | You are writing an ENIS graduation report |
+| [`enetcom`](../../tree/enetcom) | The ENET'Com (National School of Electronics and Telecommunications of Sfax) graduation report (PFE) template, in French, by [Nizar Tenzekhti](https://www.overleaf.com/latex/templates/enetcom-template/kmgfwggdmvgy), with the LocalLeaf setup | You are writing an ENET'Com graduation report |
 
-Without the setup script: click **Use this template** for `main`, or clone a flavor with `git clone -b example https://github.com/Ghorbel37/LocalLeaf.git`, or download the [`main`](../../archive/refs/heads/main.zip), [`example`](../../archive/refs/heads/example.zip) or [`enis`](../../archive/refs/heads/enis.zip) ZIP.
+Without the setup script: click **Use this template** for `main`, or clone a flavor with `git clone -b example https://github.com/Ghorbel37/LocalLeaf.git`, or download the [`main`](../../archive/refs/heads/main.zip), [`example`](../../archive/refs/heads/example.zip), [`enis`](../../archive/refs/heads/enis.zip) or [`enetcom`](../../archive/refs/heads/enetcom.zip) ZIP.
 
 ![Pages from the example report: figures, charts, tables and code](.github/assets/showcase.png)
 
@@ -119,6 +121,8 @@ sudo dnf install texlive-scheme-medium texlive-acro texlive-biblatex latexmk bib
 # Arch, Manjaro
 sudo pacman -S texlive-basic texlive-latex texlive-latexrecommended texlive-latexextra texlive-fontsrecommended texlive-bibtexextra texlive-pictures texlive-binextra biber
 ```
+
+The `enis` and `enetcom` templates also need French: `texlive-lang-french` (Debian, Ubuntu), `texlive-babel-french` (Fedora) or `texlive-langfrench` (Arch).
 
 Want every LaTeX package at once? Install `texlive-full` (Debian, Ubuntu), `texlive-scheme-full` (Fedora) or `texlive` (Arch). It is several GB.
 
