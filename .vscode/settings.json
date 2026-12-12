@@ -20,11 +20,9 @@
     ],
     "latex-workshop.latex.tools": [
         {
-            // -shell-escape is required by minted (code highlighting via Pygments)
             "name": "latexmk",
             "command": "latexmk",
             "args": [
-                "-shell-escape",
                 "-synctex=1",
                 "-interaction=nonstopmode",
                 "-file-line-error",
@@ -39,7 +37,6 @@
             "command": "pdflatex",
             "args": [
                 "--max-print-line=10000",
-                "-shell-escape",
                 "-synctex=1",
                 "-interaction=nonstopmode",
                 "-file-line-error",
@@ -52,7 +49,7 @@
     // Files removed by "LaTeX Workshop: Clean up auxiliary files"
     "latex-workshop.latex.clean.fileTypes": [
         "*.aux", "*.bbl", "*.bcf", "*.blg", "*.fdb_latexmk", "*.fls",
-        "*.lof", "*.log", "*.lot", "*.out", "*.run.xml", "*.toc",
+        "*.lof", "*.log", "*.lot", "*.out", "*.run.xml", "*.toc", "*.mtc*", "*.maf",
         "*.synctex.gz", "*-blx.bib"
     ],
 
@@ -61,7 +58,7 @@
         "**/*.aux": true, "**/*.bbl": true, "**/*.bcf": true, "**/*.blg": true,
         "**/*.fdb_latexmk": true, "**/*.fls": true, "**/*.lof": true, "**/*.lol": true,
         "**/*.log": true, "**/*.lot": true, "**/*.out": true, "**/*.run.xml": true,
-        "**/*.toc": true, "**/*.synctex.gz": true, "**/*-blx.bib": true, "**/_minted*": true
+        "**/*.toc": true, "**/*.mtc*": true, "**/*.maf": true, "**/*.synctex.gz": true, "**/*-blx.bib": true, "**/_minted*": true
     },
 
     "files.encoding": "utf8",

@@ -13,6 +13,8 @@
 *.fls
 *.out
 *.toc
+*.mtc*
+*.maf
 *.fmt
 *.fot
 *.cb
@@ -52,10 +54,6 @@
 *.snm
 *.vrb
 
-# minted (syntax highlighting cache)
-_minted*/
-*.pyg
-*.minted
 
 # ============================================================
 #  Editor and OS
