@@ -13,6 +13,8 @@
   <a href="#four-flavors"><img src="https://img.shields.io/badge/Templates-0969da?style=for-the-badge" alt="Templates"></a>
 </p>
 
+![LocalLeaf in a fresh VS Code: the source on the left, the PDF on the right, synced to the same chart](.github/assets/vscode-figures.png)
+
 ## Quick start
 
 > [!IMPORTANT]
@@ -30,13 +32,7 @@ irm https://raw.githubusercontent.com/Ghorbel37/LocalLeaf/example/setup.ps1 | ie
 curl -fsSL https://raw.githubusercontent.com/Ghorbel37/LocalLeaf/example/setup.sh | bash
 ```
 
-### Then
-
-1. **Type your report's name** and **pick a template**: empty, full example, ENIS or ENET'Com.
-2. **Say yes to what is missing.** The script checks the TeX distribution, Perl and the [LaTeX Workshop](https://marketplace.visualstudio.com/items?itemName=James-Yu.latex-workshop) extension, and asks before installing anything. On Windows it can install [VS Code](https://code.visualstudio.com/download) too. On Linux, install VS Code first.
-3. **Write.** VS Code opens your new project: open the main `.tex` file and press **Ctrl+Alt+B**. From then on, the PDF rebuilds on every save.
-
-![LocalLeaf in a fresh VS Code: the source on the left, the PDF on the right, synced to the same chart](.github/assets/vscode-figures.png)
+---
 
 ## Why LocalLeaf
 
@@ -66,7 +62,7 @@ curl -fsSL https://raw.githubusercontent.com/Ghorbel37/LocalLeaf/example/setup.s
 | `-Yes` | `--yes` | Install everything missing without asking |
 | `-Test` | `--test` | Build `main.tex` at the end to prove everything works |
 
-Leave out the init option to only install the tools. The Windows script installs with [winget](https://learn.microsoft.com/windows/package-manager/winget/), which ships with Windows 10 and 11, and tells MiKTeX to download missing LaTeX packages automatically. The Linux script works with apt (Debian, Ubuntu, Mint), dnf (Fedora) and pacman (Arch, Manjaro), and uses `sudo` for the packages.
+On Linux, install [VS Code](https://code.visualstudio.com/download) first: the script installs everything else. Leave out the init option to only install the tools. The Windows script installs with [winget](https://learn.microsoft.com/windows/package-manager/winget/), which ships with Windows 10 and 11, and tells MiKTeX to download missing LaTeX packages automatically. The Linux script works with apt (Debian, Ubuntu, Mint), dnf (Fedora) and pacman (Arch, Manjaro), and uses `sudo` for the packages.
 
 ## Four flavors
 
