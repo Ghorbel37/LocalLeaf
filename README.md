@@ -6,36 +6,45 @@
 
 <p align="center"><b>Overleaf, but local, in VS Code. Batteries included.</b></p>
 
-Write LaTeX in VS Code with everything you liked about Overleaf: the PDF rebuilds on every save and sits next to your source, double-click in the PDF jumps to the matching line, and bibliography and cross references just work. No internet, no compile timeout, your files stay in Git.
+<p align="center">A free, open source, offline alternative to Overleaf: a ready-made LaTeX setup and report templates for Windows and Linux.</p>
 
-One command installs the toolchain on **Windows** or **Linux** and creates a ready-to-fill report.
-
-![LocalLeaf in a fresh VS Code: the source on the left, the PDF on the right, synced to the same chart](.github/assets/vscode-figures.png)
+<p align="center">
+  <a href="#quick-start"><img src="https://img.shields.io/badge/Quick_start-one_command-2ea44f?style=for-the-badge" alt="Quick start: one command"></a>
+  <a href="#three-flavors"><img src="https://img.shields.io/badge/Templates-0969da?style=for-the-badge" alt="Templates"></a>
+</p>
 
 ## Quick start
 
-### Requirements
+> [!IMPORTANT]
+> **One command sets up everything.** Open a terminal in the folder where you keep your projects, paste the line for your system and answer the questions.
 
-- **[Visual Studio Code](https://code.visualstudio.com/download)**
-- The **[LaTeX Workshop](https://marketplace.visualstudio.com/items?itemName=James-Yu.latex-workshop)** extension: install it from the Extensions view (**Ctrl+Shift+X**, search "LaTeX Workshop"), or run `code --install-extension james-yu.latex-workshop`
-
-The setup script below installs everything else (the TeX distribution, Perl, ...). Open a terminal in the folder where you keep your projects and run the command for your system:
-
-**Windows** (PowerShell):
+### Windows (PowerShell)
 
 ```powershell
 irm https://raw.githubusercontent.com/Ghorbel37/LocalLeaf/example/setup.ps1 | iex
 ```
 
-**Linux** (bash):
+### Linux (bash)
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Ghorbel37/LocalLeaf/example/setup.sh | bash
 ```
 
-It guides you through everything: it asks for your report name and which template you want (empty, full example or ENIS), checks what is installed, asks before installing anything missing, creates the project folder and opens it in VS Code. Then open the main `.tex` file and press **Ctrl+Alt+B**.
+### Then
 
-### Options
+1. **Type your report's name** and **pick a template**: empty, full example or ENIS.
+2. **Say yes to what is missing.** The script checks the TeX distribution, Perl and the [LaTeX Workshop](https://marketplace.visualstudio.com/items?itemName=James-Yu.latex-workshop) extension, and asks before installing anything. On Windows it can install [VS Code](https://code.visualstudio.com/download) too. On Linux, install VS Code first.
+3. **Write.** VS Code opens your new project: open the main `.tex` file and press **Ctrl+Alt+B**. From then on, the PDF rebuilds on every save.
+
+![LocalLeaf in a fresh VS Code: the source on the left, the PDF on the right, synced to the same chart](.github/assets/vscode-figures.png)
+
+## Why LocalLeaf
+
+Write LaTeX in VS Code with everything you liked about Overleaf: the PDF sits next to your source, double-click in the PDF jumps to the matching line, and bibliography and cross references just work. No account, no internet, no compile timeout, and your files stay on your computer, in Git.
+
+**Searching for "openleaf", an open source Overleaf that runs on your own machine?** That is what LocalLeaf is for. It is made for writing on your own computer: no timeouts or build limits.
+
+## Setup options
 
 To skip the questions or use the script in your own scripts, pass options:
 
