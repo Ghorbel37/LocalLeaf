@@ -7,6 +7,7 @@
 #   ./setup.sh --init             same, and ask for the project name
 #   ./setup.sh --example          with --init, start from the example report
 #   ./setup.sh --enis             with --init, start from the ENIS report template (by Jacem Chaieb)
+#   ./setup.sh --enetcom          with --init, start from the ENET'Com report template (by Nizar Tenzekhti)
 #   ./setup.sh --check            only report what is installed
 #   ./setup.sh --yes              install what is missing without asking
 #   ./setup.sh --test             also build main.tex at the end
@@ -25,6 +26,7 @@ ASK_NAME=0
 ASKED=0
 EXAMPLE=0
 ENIS=0
+ENETCOM=0
 CHECK_ONLY=0
 YES=0
 TEST=0
@@ -35,10 +37,11 @@ while [ $# -gt 0 ]; do
             case "${2:-}" in ""|-*) ;; *) INIT="$2"; shift ;; esac ;;
         --example) EXAMPLE=1 ;;
         --enis) ENIS=1 ;;
+        --enetcom) ENETCOM=1 ;;
         --check) CHECK_ONLY=1 ;;
         --yes) YES=1 ;;
         --test) TEST=1 ;;
-        -h|--help) sed -n '2,18p' "$0" 2>/dev/null; exit 0 ;;
+        -h|--help) sed -n '2,19p' "$0" 2>/dev/null; exit 0 ;;
         *) echo "Unknown option: $1"; exit 2 ;;
     esac
     shift
@@ -63,16 +66,19 @@ if command -v apt-get >/dev/null 2>&1; then
     PM=apt
     TEX_PACKAGES="texlive-latex-extra texlive-fonts-recommended texlive-bibtex-extra lmodern latexmk biber"
     PYGMENTS_PACKAGE="python3-pygments"
+    FRENCH_PACKAGE="texlive-lang-french"
     install_pkgs() { sudo apt-get update && sudo apt-get install -y "$@"; }
 elif command -v dnf >/dev/null 2>&1; then
     PM=dnf
     TEX_PACKAGES="texlive-scheme-medium texlive-minted texlive-acro texlive-biblatex latexmk biber"
     PYGMENTS_PACKAGE="python3-pygments"
+    FRENCH_PACKAGE="texlive-babel-french"
     install_pkgs() { sudo dnf install -y "$@"; }
 elif command -v pacman >/dev/null 2>&1; then
     PM=pacman
     TEX_PACKAGES="texlive-basic texlive-latex texlive-latexrecommended texlive-latexextra texlive-fontsrecommended texlive-bibtexextra texlive-pictures texlive-binextra biber"
     PYGMENTS_PACKAGE="python-pygments"
+    FRENCH_PACKAGE="texlive-langfrench"
     install_pkgs() { sudo pacman -S --needed --noconfirm "$@"; }
 else
     PM=none
@@ -121,6 +127,7 @@ install_vscode() {
     return 1
 }
 install_texlive() { need_pm && install_pkgs $TEX_PACKAGES; }
+install_french() { need_pm && install_pkgs $FRENCH_PACKAGE; }
 install_pygments() { need_pm && install_pkgs $PYGMENTS_PACKAGE; }
 install_extension() { command -v code >/dev/null 2>&1 && code --install-extension james-yu.latex-workshop; }
 
@@ -172,20 +179,22 @@ if [ ! -f "$0" ] && [ "$ASK_NAME" -eq 0 ] && [ -z "$INIT" ] && [ "$CHECK_ONLY" -
     [ -n "$INIT" ] && ASKED=1
 fi
 
-# Name asked interactively and no template chosen: offer the three templates
-if [ "$ASKED" -eq 1 ] && [ "$EXAMPLE" -eq 0 ] && [ "$ENIS" -eq 0 ]; then
+# Name asked interactively and no template chosen: offer the four templates
+if [ "$ASKED" -eq 1 ] && [ "$EXAMPLE" -eq 0 ] && [ "$ENIS" -eq 0 ] && [ "$ENETCOM" -eq 0 ]; then
     echo
     echo "Which template?"
     echo "  1. Empty report (default)"
     echo "  2. Full example report: figures, tables, code, equations..."
     echo "  3. ENIS graduation report (by Jacem Chaieb)"
+    echo "  4. ENET'Com graduation report (by Nizar Tenzekhti)"
     case "$(ask "Your choice [1]: " "1")" in
         2) EXAMPLE=1 ;;
         3) ENIS=1 ;;
+        4) ENETCOM=1 ;;
     esac
 fi
 
-# Pygments is only needed by minted, which the example report uses
+# Pygments is only needed by minted, which the example and ENIS reports use
 PROJECT_DIR=""
 NEEDS_MINTED=$EXAMPLE
 [ "$ENIS" -eq 1 ] && NEEDS_MINTED=1
@@ -202,6 +211,11 @@ check_tool "Perl" "command -v perl" "false" "https://www.perl.org/get.html"
 check_tool "TeX Live (pdflatex, latexmk, biber)" \
     "command -v pdflatex && command -v latexmk && command -v biber && kpsewhich acro.sty" \
     install_texlive "https://tug.org/texlive/"
+
+# The ENIS and ENET'Com reports use babel's French option
+if [ "$ENIS" -eq 1 ] || [ "$ENETCOM" -eq 1 ]; then
+    check_tool "French for LaTeX (babel-french)" "kpsewhich french.ldf" install_french "https://ctan.org/pkg/babel-french"
+fi
 
 step "VS Code extension"
 check_tool "LaTeX Workshop" "code --list-extensions | grep -qx james-yu.latex-workshop" install_extension \
@@ -256,6 +270,7 @@ fi
 if [ -n "$INIT" ] && [ "$CHECK_ONLY" -eq 0 ]; then
     step "New project"
     if [ "$ENIS" -eq 1 ]; then new_project "$INIT" enis
+    elif [ "$ENETCOM" -eq 1 ]; then new_project "$INIT" enetcom
     elif [ "$EXAMPLE" -eq 1 ]; then new_project "$INIT" example
     else new_project "$INIT" main; fi
 fi

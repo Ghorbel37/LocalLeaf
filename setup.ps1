@@ -29,6 +29,9 @@
 .PARAMETER Enis
     With -Init, start from the ENIS graduation report template by Jacem Chaieb.
 
+.PARAMETER Enetcom
+    With -Init, start from the ENET'Com graduation report template by Nizar Tenzekhti.
+
 .PARAMETER CheckOnly
     Only report what is installed, change nothing.
 
@@ -48,6 +51,7 @@ param(
     [string]$Name,
     [switch]$Example,
     [switch]$Enis,
+    [switch]$Enetcom,
     [switch]$CheckOnly,
     [switch]$Yes,
     [switch]$Test
@@ -178,19 +182,21 @@ if (-not $FromFile -and -not $Init -and -not $Name -and -not $CheckOnly) {
     $asked = [bool]$Name
 }
 
-# Name asked interactively and no template chosen: offer the three templates
-if ($asked -and -not $Example -and -not $Enis) {
+# Name asked interactively and no template chosen: offer the four templates
+if ($asked -and -not $Example -and -not $Enis -and -not $Enetcom) {
     Write-Host "`nWhich template?"
     Write-Host '  1. Empty report (default)'
     Write-Host '  2. Full example report: figures, tables, code, equations...'
     Write-Host '  3. ENIS graduation report (by Jacem Chaieb)'
+    Write-Host "  4. ENET'Com graduation report (by Nizar Tenzekhti)"
     switch ((Read-Host 'Your choice [1]').Trim()) {
         '2' { $Example = $true }
         '3' { $Enis = $true }
+        '4' { $Enetcom = $true }
     }
 }
 
-# Pygments is only needed by minted, which the example report uses
+# Pygments is only needed by minted, which the example and ENIS reports use
 $projectDir = if ($Name) { $null } elseif ($PSScriptRoot) { $PSScriptRoot } else { (Get-Location).Path }
 $needsMinted = $Example -or $Enis
 if (-not $Name) {
@@ -310,7 +316,7 @@ if ($results.Values -contains 'just installed') {
 
 if ($Name -and -not $CheckOnly) {
     Write-Step 'New project'
-    $branch = if ($Enis) { 'enis' } elseif ($Example) { 'example' } else { 'main' }
+    $branch = if ($Enis) { 'enis' } elseif ($Enetcom) { 'enetcom' } elseif ($Example) { 'example' } else { 'main' }
     $projectDir = New-Project $Name $branch
 }
 
